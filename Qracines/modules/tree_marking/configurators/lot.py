@@ -1,5 +1,5 @@
 
-from qgis.core import QgsFieldConstraints
+from qgis.core import QgsFieldConstraints, QgsProject
 
 from ....core.layer import FormBuilder, FieldEditor
 
@@ -17,6 +17,7 @@ class LotConfigurator:
         
         self._init_form()
         self._configure_fields(self.seq_id)
+        self._show_feature_count()
 
     def _init_form(self):
 
@@ -75,3 +76,9 @@ class LotConfigurator:
             self.fe.add_value_map(field_name, {'map': [{v: k} for k, v in COULEUR_CHOICES.items()]})
 
         self.fe.add_value_map("MARQUE", {'map': [{v: k} for k, v in MARTEAU_CHOICES.items()]})
+
+    def _show_feature_count(self):
+        node = QgsProject.instance().layerTreeRoot().findLayer(self.layer.id())
+        if node is not None:
+            node.setCustomProperty("showFeatureCount", True)
+            self.layer.countSymbolFeatures()

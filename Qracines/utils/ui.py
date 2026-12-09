@@ -397,8 +397,9 @@ class SeqLayerSelector(UIBinderMixin):
             self.selected.takeItem(self.selected.row(item))
 
     def selected_keys(self) -> list[str]:
-        all_keys = {self.selected.item(i).text() for i in range(self.selected.count())}
-        return [key for key, name in self.lookup.items() if name in all_keys]
+            all_keys = {self.selected.item(i).text() for i in range(self.selected.count())}
+            return [key for key, name in self.lookup.items() if name in all_keys]
+
 
 class GpkgLoader(UIBinderMixin):
     def __init__(self, *, ui, add, selected):
@@ -458,7 +459,6 @@ class GridController(UIBinderMixin):
         self.create_grid_ui = self._bind_widget(create_grid_ui, QCheckBox)
         self.points_per_ha = self._bind_widget(points_per_ha_ui, QDoubleSpinBox)
 
-        # ─── UI interactions ────────────────────────────────────────────────
         self.create_grid_ui.toggled.connect(self.points_per_ha.setEnabled)
 
     def is_valid(self) -> bool:

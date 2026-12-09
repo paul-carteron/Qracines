@@ -7,6 +7,7 @@ from qgis.core import (
     QgsVectorLayerSimpleLabeling,
     QgsTextFormat,
     QgsTextBufferSettings,
+    QgsProject
 )
 from PyQt5.QtGui import QFont, QColor
 
@@ -33,6 +34,7 @@ class SondageConfigurator:
         self._configure_fields()
         self._set_qfield_properties()
         self._style()
+        self._show_feature_count()
 
     def _init_form(self):
         self.form.init_form()
@@ -148,3 +150,9 @@ class SondageConfigurator:
         self.layer.setLabeling(QgsVectorLayerSimpleLabeling(label_settings))
         self.layer.setLabelsEnabled(True)
         self.layer.triggerRepaint()
+
+    def _show_feature_count(self):
+        node = QgsProject.instance().layerTreeRoot().findLayer(self.layer.id())
+        if node is not None:
+            node.setCustomProperty("showFeatureCount", True)
+            self.layer.countSymbolFeatures()

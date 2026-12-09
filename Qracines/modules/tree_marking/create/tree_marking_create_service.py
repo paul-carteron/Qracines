@@ -106,6 +106,7 @@ class TreeMarkingCreateService:
             """
         )
 
+        first_raster_visible = False
         for key in (self.seq_vect_keys + self.seq_rast_keys):
             try:
                 layer = seq_read(key, self.seq_dir, add_to_project=True, style_folder=self.style_dir)
