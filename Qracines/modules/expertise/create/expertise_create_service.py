@@ -68,9 +68,15 @@ class ExpertiseCreateService:
         self._configure_flags(layers)
         self._configure_display_expression(layers)
 
+        first_raster_visible = False
         for key in (self.seq_vect_keys + self.seq_rast_keys):
             try:
-                seq_read(key, self.seq_dir, add_to_project=True, style_folder=self.style_dir)
+                layer = seq_read(key, self.seq_dir, add_to_project=True, style_folder=self.style_dir)
+                if key in self.seq_rast_keys:
+                    node = self.project.layerTreeRoot().findLayer(layer.id())
+                    if node is not None:
+                        node.setItemVisibilityChecked(not first_raster_visible)
+                        first_raster_visible = True
             except Exception as e:
                 messageLog(f"Could not load layer {key}: {e}")
 
