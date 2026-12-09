@@ -1,4 +1,4 @@
-from qgis.core import QgsFieldConstraints
+from qgis.core import QgsFieldConstraints, QgsProject
 from ....core.layer import FormBuilder, FieldEditor
 from ....utils.config import get_peuplements
 from ..config import (
@@ -31,6 +31,13 @@ class PlacetteConfigurator:
         self._init_form()
         self._configure_fields()
         self._style()
+        self._show_feature_count()
+
+    def _show_feature_count(self):
+        node = QgsProject.instance().layerTreeRoot().findLayer(self.layer.id())
+        if node is not None:
+            node.setCustomProperty("showFeatureCount", True)
+            self.layer.countSymbolFeatures()
 
     def _init_form(self):
         

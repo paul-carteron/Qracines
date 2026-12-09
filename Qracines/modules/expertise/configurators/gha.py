@@ -1,7 +1,6 @@
 from qgis.core import QgsFieldConstraints
 
 from ....core.layer import FormBuilder, FieldEditor
-from ....utils.essence import configure_essence_field
 
 class GhaConfigurator:
 
@@ -90,10 +89,10 @@ class GhaConfigurator:
             """
         self.layer.setDisplayExpression(display_expression)
 
-
     def _set_qfield_properties(self):
         treshold = 20
         self.layer.setCustomProperty(
             "QFieldSync/value_map_button_interface_threshold",
             treshold
         )
+

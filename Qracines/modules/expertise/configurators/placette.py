@@ -4,6 +4,7 @@ from qgis.core import (
     QgsTextFormat,
     QgsVectorLayerSimpleLabeling,
     QgsTextBufferSettings,
+    QgsProject
 )
 from PyQt5.QtGui import QFont, QColor
 
@@ -24,6 +25,7 @@ class PlacetteConfigurator:
         self._configure_fields()
         self._style()
         self._set_qfield_properties()
+        self._show_feature_count()
 
     def _init_form(self):
 
@@ -122,3 +124,9 @@ class PlacetteConfigurator:
         self.layer.setLabeling(labeling)
         self.layer.setLabelsEnabled(True)
         self.layer.triggerRepaint()
+
+    def _show_feature_count(self):
+        node = QgsProject.instance().layerTreeRoot().findLayer(self.layer.id())
+        if node is not None:
+            node.setCustomProperty("showFeatureCount", True)
+            self.layer.countSymbolFeatures()

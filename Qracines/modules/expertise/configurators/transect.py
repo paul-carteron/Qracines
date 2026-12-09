@@ -1,7 +1,6 @@
-from qgis.core import QgsFieldConstraints
+from qgis.core import QgsProject, QgsFieldConstraints
 
 from ....core.layer import FormBuilder, FieldEditor
-from ....utils.essence import configure_essence_field
 
 class TransectConfigurator:
 
@@ -23,6 +22,7 @@ class TransectConfigurator:
         self._init_form()
         self._configure_fields()
         self._set_qfield_properties()
+        self._show_feature_count()
 
     def _init_form(self):
 
@@ -162,3 +162,9 @@ class TransectConfigurator:
             "QFieldSync/value_map_button_interface_threshold",
             threshold
         )
+
+    def _show_feature_count(self):
+        node = QgsProject.instance().layerTreeRoot().findLayer(self.layer.id())
+        if node is not None:
+            node.setCustomProperty("showFeatureCount", True)
+            self.layer.countSymbolFeatures()
