@@ -397,8 +397,11 @@ class SeqLayerSelector(UIBinderMixin):
             self.selected.takeItem(self.selected.row(item))
 
     def selected_keys(self) -> list[str]:
-            all_keys = {self.selected.item(i).text() for i in range(self.selected.count())}
-            return [key for key, name in self.lookup.items() if name in all_keys]
+        keys_by_name = {name: key for key, name in self.lookup.items()}
+        selected_names = dict.fromkeys(
+            self.selected.item(i).text() for i in range(self.selected.count())
+        )
+        return [keys_by_name[name] for name in selected_names if name in keys_by_name]
 
 
 class GpkgLoader(UIBinderMixin):
